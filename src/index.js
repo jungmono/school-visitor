@@ -446,6 +446,7 @@ const RPC = {
   async setupFirst(c, out, code, school, short, slot, name, pw, here) {
     if (await kvGet(c.db, 'setupdone')) err('이미 설정이 끝났어요. /staff 로 들어가 주세요.');
     if (!SETUP_CODE) err('Cloudflare 변수 SETUP_CODE가 아직 등록되지 않았어요.');
+    if (SETUP_CODE.length < 12 || SETUP_CODE.includes('본인만-아는')) err('SETUP_CODE가 예시 문장이거나 12자보다 짧아요. Cloudflare의 변수 SETUP_CODE를 본인만 아는 12자 이상 값으로 바꾼 뒤 다시 배포하세요.');
     await rate(c.db, 'rl:setup:' + c.ip, 8, 600e3);
     const ok = String(code || '').length === SETUP_CODE.length && [...SETUP_CODE].every((ch, i) => ch === String(code)[i]);
     await idGuard(c.db, 'fail:setup', ok); if (!ok) err('설치 코드가 달라요.');
