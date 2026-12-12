@@ -6,6 +6,6 @@
     { "binding": "DB", "database_name": "school-visitor-db" }
   ],
   "triggers": {
-    "crons": ["0 23 * * 0-4"]
+    "crons": ["0 23 * * SUN-THU"]
   }
 }
